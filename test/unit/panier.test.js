@@ -49,4 +49,10 @@ describe("Panier – calculerTotal", () => {
     const total = calculerTotal([{ price: 250, quantity: 4 }], { ville: "Rabat" });
     expect(total).to.equal(1000);
   });
+
+  it("TC07 – n'applique RAMADAN20 qu'une seule fois", () => {
+    // Règle de la PO : un code saisi deux fois ne donne pas deux remises.
+    const total = calculerTotal([tajines], { ville: "Rabat", codes: ["RAMADAN20", "RAMADAN20"] });
+    expect(total).to.equal(435);
+  });
 });
