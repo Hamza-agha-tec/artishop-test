@@ -1,0 +1,102 @@
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    [32m✔[39m TC08 – paiement accepté : statut PAYEE et débit du bon montant
+    [32m✔[39m TC09 – paiement refusé : statut REFUSEE et aucune transaction
+
+  Panier – verifierQuantite
+    [32m✔[39m TC01 – refuse la quantité 0 (limite basse invalide)
+    [32m✔[39m TC02 – accepte la quantité 1 (limite basse valide)
+    [32m✔[39m TC03 – accepte la quantité 12 (limite haute valide)
+    [32m✔[39m TC04 – refuse la quantité 13 (limite haute invalide)
+
+  Panier – calculerTotal
+    [32m✔[39m applique RAMADAN20 (−20 %)
+    [32m✔[39m TC05 – facture la livraison sous 1 000 MAD
+    [32m✔[39m TC06 – offre la livraison dès 1 000 MAD
+    1) TC07 – n'applique RAMADAN20 qu'une seule fois
+
+
+  9 passing (12ms)
+  1 failing
+
+  1) Panier – calculerTotal
+       TC07 – n'applique RAMADAN20 qu'une seule fois:
+
+      AssertionError: expected 355 to equal 435
+      + expected - actual
+
+      -355
+      +435
+      
+      at Context.<anonymous> (test\unit\panier.test.js:56:22)
+      at callFn (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:360:23)
+      at Test.run (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:348:7)
+      at Runner.runTest (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:809:10)
+      at file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:949:12
+      at next (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:724:14)
+      at file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:734:7
+      at next (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:595:14)
+      at cbHookRun (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:682:7)
+      at done (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:304:7)
+      at callFn (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:385:9)
+      at Hook.run (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:348:7)
+      at next (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:619:10)
+      at Immediate._onImmediate (file:///D:/cours/MASTER%20IDLD%20S3/DEVOPS/Tp/artishop-depart-seance7/node_modules/mocha/lib/runner.js:702:5)
+      at process.processImmediate (node:internal/timers:504:21)
+
+
+
+make: *** [Makefile:76: test-unit] Error 1
+
+===== Apres correction du bug RAMADAN20 =====
+
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    [32m✔[39m TC08 – paiement accepté : statut PAYEE et débit du bon montant
+    [32m✔[39m TC09 – paiement refusé : statut REFUSEE et aucune transaction
+
+  Panier – verifierQuantite
+    [32m✔[39m TC01 – refuse la quantité 0 (limite basse invalide)
+    [32m✔[39m TC02 – accepte la quantité 1 (limite basse valide)
+    [32m✔[39m TC03 – accepte la quantité 12 (limite haute valide)
+    [32m✔[39m TC04 – refuse la quantité 13 (limite haute invalide)
+
+  Panier – calculerTotal
+    [32m✔[39m applique RAMADAN20 (−20 %)
+    [32m✔[39m TC05 – facture la livraison sous 1 000 MAD
+    [32m✔[39m TC06 – offre la livraison dès 1 000 MAD
+    [32m✔[39m TC07 – n'applique RAMADAN20 qu'une seule fois
+
+
+  10 passing (12ms)
+
+npm run test:integration
+
+> artishop@1.1.0 test:integration
+> mocha "test/integration/**/*.test.js"
+
+
+
+  API ArtiShop (intégration : routes + règles métier)
+    [32m✔[39m GET /health répond ok
+    [32m✔[39m GET /api/products renvoie le catalogue
+    [32m✔[39m POST /api/cart/total applique RAMADAN20 et la livraison
+
+
+  3 passing (65ms)
+
+mkdir -p dist
+tar -czf dist/artishop-1.1.0.tar.gz src public package.json package-lock.json README.md
+Archive créée : dist/artishop-1.1.0.tar.gz
