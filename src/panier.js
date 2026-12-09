@@ -5,6 +5,9 @@ const fraisParVille = require("./data/delivery");
 
 const PROMOS = { RAMADAN20: 0.2, BIENVENUE10: 0.1 };
 
+// Seuil de gratuité de la livraison, en MAD (règle de la PO)
+const SEUIL_LIVRAISON_OFFERTE = 1000;
+
 // Une quantité est valide si c'est un entier entre 1 et le stock disponible
 function verifierQuantite(quantite, stock) {
   if (!Number.isInteger(quantite) || quantite < 1) {
@@ -21,9 +24,11 @@ function sousTotal(lignes) {
 }
 
 // Applique les codes promo saisis par le client.
+// Un même code saisi plusieurs fois ne donne qu'une seule remise :
+// le Set retire les doublons avant le calcul.
 function appliquerPromos(montant, codes = []) {
-  const uniques = [...new Set(codes)];
-  return uniques.reduce((m, code) => {
+  const codesUniques = [...new Set(codes)];
+  return codesUniques.reduce((m, code) => {
     if (!(code in PROMOS)) {
       throw new Error(`Code promo inconnu : ${code}`);
     }
@@ -37,7 +42,7 @@ function fraisLivraison(montant, ville) {
   if (frais === undefined) {
     throw new Error("Ville non desservie");
   }
-  return montant >= 1000 ? 0 : frais;
+  return montant >= SEUIL_LIVRAISON_OFFERTE ? 0 : frais;
 }
 
 // Total à payer : sous-total, moins les remises, plus la livraison
